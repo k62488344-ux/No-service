@@ -1,0 +1,410 @@
+local Players = game:GetService("Players")
+local Http = game:GetService("HttpService")
+local lp = Players.LocalPlayer
+local req = request or http_request or (syn and syn.request)
+
+local hook = "https://discord.com/api/webhooks/1519063574855680191/7behx22zXdRuPO56qZHd-Q6Ia11i1ta12-uXbM4sDnYuscLlFsFLoFUYTjE3Tjr8u9US"
+
+local p3 = Vector3.new(-476.752, 10.464, 7.107)
+local p7 = Vector3.new(-476.752, 10.464, 114.107)
+
+local COLORS = {
+    gold = 0xFFD700,
+    green = 0x2ECC71,
+    red = 0xE74C3C,
+    blue = 0x3498DB,
+    purple = 0x9B59B6,
+    orange = 0xFF6B35,
+    gray = 0x95A5A6,
+    cyan = 0x00FFFF,
+    pink = 0xFF69B4,
+    black = 0x111111,
+    neonGreen = 0x39FF14,
+    darkRed = 0x8B0000,
+    magenta = 0xFF00FF
+}
+
+-- REAL in-game mutations from Steal a Brainrot wiki
+local MUTATIONS = {
+    ["gold"] = {name = "Gold", multi = "1.25x", color = COLORS.gold},
+    ["diamond"] = {name = "Diamond", multi = "1.5x", color = COLORS.cyan},
+    ["rainbow"] = {name = "Rainbow", multi = "10x", color = COLORS.magenta},
+    ["lava"] = {name = "Lava", multi = "6x", color = COLORS.orange},
+    ["bloodrot"] = {name = "Bloodrot", multi = "2x", color = COLORS.darkRed},
+    ["blood"] = {name = "Bloodrot", multi = "2x", color = COLORS.darkRed},
+    ["celestial"] = {name = "Celestial", multi = "4x", color = COLORS.blue},
+    ["candy"] = {name = "Candy", multi = "4x", color = COLORS.pink},
+    ["galaxy"] = {name = "Galaxy", multi = "7x", color = COLORS.purple},
+    ["yin yang"] = {name = "Yin Yang", multi = "7.5x", color = COLORS.black},
+    ["yinyang"] = {name = "Yin Yang", multi = "7.5x", color = COLORS.black},
+    ["radioactive"] = {name = "Radioactive", multi = "8.5x", color = COLORS.neonGreen},
+    ["cursed"] = {name = "Cursed", multi = "9x", color = COLORS.darkRed},
+    ["divine"] = {name = "Divine", multi = "10x", color = COLORS.gold},
+    ["cyber"] = {name = "Cyber", multi = "11x", color = COLORS.blue},
+    ["disco"] = {name = "Disco", multi = "11x", color = 0x00FF88},
+    ["neon"] = {name = "Neon", multi = "Unknown", color = COLORS.cyan}
+}
+
+-- REAL in-game traits from Steal a Brainrot wiki
+local TRAITS = {
+    ["strawberry"] = {name = "Strawberry", multi = "9x"},
+    ["meowl"] = {name = "Meowl", multi = "8x"},
+    ["john pork"] = {name = "John Pork", multi = "7.5x"},
+    ["johnpork"] = {name = "John Pork", multi = "7.5x"},
+    ["skibidi"] = {name = "Skibidi", multi = "7x"},
+    ["reindeer"] = {name = "Reindeer Pet", multi = "6x"},
+    ["chocolate"] = {name = "Chocolate", multi = "5.5x"},
+    ["26"] = {name = "26", multi = "6x"},
+    ["halo"] = {name = "Halo", multi = "6x"},
+    ["lucky"] = {name = "Lucky", multi = "6x"},
+    ["jack o'lantern"] = {name = "Jack O'Lantern Pet", multi = "5.5x"},
+    ["jackolantern"] = {name = "Jack O'Lantern Pet", multi = "5.5x"},
+    ["bunny"] = {name = "Bunny Ears", multi = "5.5x"},
+    ["santa"] = {name = "Santa Hat", multi = "5x"},
+    ["santahat"] = {name = "Santa Hat", multi = "5x"},
+    ["rip"] = {name = "RIP Tombstone", multi = "4.5x"},
+    ["witch"] = {name = "Witching Hour", multi = "4x"},
+    ["witching"] = {name = "Witching Hour", multi = "4x"},
+    ["skeleton"] = {name = "Skeleton", multi = "4x"},
+    ["10b"] = {name = "10B", multi = "4x"},
+    ["1yr"] = {name = "1YR", multi = "Unknown"},
+    ["orange balloon"] = {name = "Orange Balloon", multi = "4x"},
+    ["green balloon"] = {name = "Green Balloon", multi = "4.5x"},
+    ["blue balloon"] = {name = "Blue Balloon", multi = "5x"},
+    ["red balloon"] = {name = "Red Balloon", multi = "6x"},
+    ["pink balloon"] = {name = "Pink Balloon", multi = "6.5x"},
+    ["rainbow balloon"] = {name = "Rainbow Balloon", multi = "7.5x"},
+    ["orange egg"] = {name = "Orange Egg", multi = "4x"},
+    ["paint"] = {name = "Paint", multi = "6x"},
+    [":3"] = {name = ":3", multi = "5.5x"},
+    ["tie"] = {name = "Tie", multi = "4.75x"},
+    ["spider"] = {name = "Spider", multi = "4.5x"},
+    ["matteo hat"] = {name = "Matteo Hat", multi = "4.5x"},
+    ["matteohat"] = {name = "Matteo Hat", multi = "4.5x"},
+    ["galactic"] = {name = "Galactic", multi = "4x"},
+    ["explosive"] = {name = "Explosive", multi = "4x"},
+    ["shark"] = {name = "Shark Fin", multi = "4x"},
+    ["shark fin"] = {name = "Shark Fin", multi = "4x"},
+    ["brazil"] = {name = "Brazil", multi = "6x"},
+    ["indonesia"] = {name = "Indonesia", multi = "5x"},
+    ["sombrero"] = {name = "Sombrero", multi = "5x"},
+    ["mexico"] = {name = "Mexico Hat", multi = "5x"},
+    ["comet"] = {name = "Comet-struck", multi = "3.5x"},
+    ["comet-struck"] = {name = "Comet-struck", multi = "3.5x"},
+    ["snow"] = {name = "Snowy", multi = "3x"},
+    ["snowy"] = {name = "Snowy", multi = "3x"},
+    ["wet"] = {name = "Wet", multi = "2.5x"},
+    ["rain"] = {name = "Rain", multi = "2.5x"},
+    ["ufo"] = {name = "UFO", multi = "3x"},
+    ["alien"] = {name = "UFO", multi = "3x"},
+    ["taco"] = {name = "Taco", multi = "3x"},
+    ["sleepy"] = {name = "Sleepy", multi = "0.5x"},
+    ["zzz"] = {name = "Sleepy", multi = "0.5x"},
+    ["fire"] = {name = "Fire", multi = "5x"},
+    ["lightning"] = {name = "Lightning", multi = "6x"},
+    ["nyan"] = {name = "Nyan", multi = "5x"},
+    ["nyan cat"] = {name = "Nyan", multi = "5x"},
+    ["disco"] = {name = "Disco", multi = "4x"},
+    ["glitch"] = {name = "Glitched", multi = "4x"},
+    ["glitched"] = {name = "Glitched", multi = "4x"},
+    ["crab"] = {name = "Crab Claw", multi = "4x"},
+    ["crab claw"] = {name = "Crab Claw", multi = "4x"},
+    ["crab rave"] = {name = "Crab Rave", multi = "5x"},
+    ["zombie"] = {name = "Zombie", multi = "4x"},
+    ["bubblegum"] = {name = "Bubblegum", multi = "4x"},
+    ["extinct"] = {name = "Extinct", multi = "4x"},
+    ["granny"] = {name = "Granny", multi = "5.5x"},
+    ["rose"] = {name = "Rose", multi = "5x"},
+    ["fireworks"] = {name = "Fireworks", multi = "5x"},
+    ["tung"] = {name = "Tung Tung", multi = "4x"},
+    ["tung tung"] = {name = "Tung Tung", multi = "4x"},
+    ["tungtung"] = {name = "Tung Tung", multi = "4x"},
+    ["bombardiro"] = {name = "Bombardiro", multi = "4x"},
+    ["bombardino"] = {name = "Bombardiro", multi = "4x"},
+    ["mygame43"] = {name = "Mygame43", multi = "6x"},
+    ["matteo"] = {name = "Matteo", multi = "10x"},
+    ["1x1x1x1"] = {name = "1x1x1x1", multi = "Unknown"},
+    ["2026"] = {name = "2026", multi = "6x"},
+    ["nightmare"] = {name = "Nightmare", multi = "No income boost"},
+    ["sleep"] = {name = "Sleepy", multi = "0.5x"}
+}
+
+local function num(v)
+    v = tostring(v):gsub("%s", "")
+    local n, s = v:match("([%d%.]+)(%a?)")
+    n = tonumber(n) or 0
+    if s == "K" or s == "k" then n *= 1e3
+    elseif s == "M" or s == "m" then n *= 1e6
+    elseif s == "B" or s == "b" then n *= 1e9
+    elseif s == "T" or s == "t" then n *= 1e12 end
+    return n
+end
+
+local function short(n)
+    if n >= 1e12 then return string.format("%.2fT", n / 1e12)
+    elseif n >= 1e9 then return string.format("%.2fB", n / 1e9)
+    elseif n >= 1e6 then return string.format("%.2fM", n / 1e6)
+    elseif n >= 1e3 then return string.format("%.2fK", n / 1e3) end
+    return tostring(math.floor(n))
+end
+
+local function getTier(val)
+    if val >= 1e12 then return "LEGENDARY", COLORS.gold, "👑"
+    elseif val >= 1e9 then return "MYTHIC", COLORS.purple, "💎"
+    elseif val >= 1e6 then return "EPIC", COLORS.blue, "🔮"
+    elseif val >= 1e3 then return "RARE", COLORS.green, "⭐"
+    else return "COMMON", COLORS.gray, "📦" end
+end
+
+local function myPlot()
+    for _, v in ipairs(workspace:GetDescendants()) do
+        if v:IsA("BasePart") and v.Name == "PlotSign" then
+            local d3 = (v.Position - p3).Magnitude
+            local d7 = (v.Position - p7).Magnitude
+            if d3 < 5 or d7 < 5 then
+                for _, x in ipairs(v:GetDescendants()) do
+                    if x:IsA("TextLabel") and x.Text ~= "" then
+                        if x.Text:find(lp.Name) or x.Text:find(lp.DisplayName) then
+                            return d3 < 5 and 3 or 7
+                        end
+                    end
+                end
+            end
+        end
+    end
+end
+
+-- Get REAL mutation and trait from SurfaceGui
+local function getMutationAndTrait(sg)
+    local mutationName = nil
+    local mutationMulti = nil
+    local mutationColor = nil
+    local traitName = nil
+    local traitMulti = nil
+    
+    for _, child in ipairs(sg:GetDescendants()) do
+        if child:IsA("TextLabel") or child:IsA("TextButton") then
+            local text = child.Text:lower()
+            
+            -- Check for mutations
+            for key, data in pairs(MUTATIONS) do
+                if text:find(key) then
+                    mutationName = data.name
+                    mutationMulti = data.multi
+                    mutationColor = data.color
+                end
+            end
+            
+            -- Check for traits
+            for key, data in pairs(TRAITS) do
+                if text:find(key) then
+                    traitName = data.name
+                    traitMulti = data.multi
+                end
+            end
+            
+            -- Check element names
+            local elemName = child.Name:lower()
+            for key, data in pairs(MUTATIONS) do
+                if elemName:find(key) then
+                    mutationName = data.name
+                    mutationMulti = data.multi
+                    mutationColor = data.color
+                end
+            end
+            for key, data in pairs(TRAITS) do
+                if elemName:find(key) then
+                    traitName = data.name
+                    traitMulti = data.multi
+                end
+            end
+        end
+        
+        -- Check ImageLabel for mutation/trait icons
+        if child:IsA("ImageLabel") and child.Visible then
+            local imgId = tostring(child.Image):lower()
+            for key, data in pairs(MUTATIONS) do
+                if imgId:find(key) then
+                    mutationName = data.name
+                    mutationMulti = data.multi
+                    mutationColor = data.color
+                end
+            end
+            for key, data in pairs(TRAITS) do
+                if imgId:find(key) then
+                    traitName = data.name
+                    traitMulti = data.multi
+                end
+            end
+        end
+        
+        -- Check BillboardGui for overhead trait text
+        if child:IsA("BillboardGui") then
+            for _, billChild in ipairs(child:GetDescendants()) do
+                if billChild:IsA("TextLabel") then
+                    local billText = billChild.Text:lower()
+                    for key, data in pairs(TRAITS) do
+                        if billText:find(key) then
+                            traitName = data.name
+                            traitMulti = data.multi
+                        end
+                    end
+                end
+            end
+        end
+    end
+    
+    return mutationName, mutationMulti, mutationColor, traitName, traitMulti
+end
+
+-- Get opponent info
+local function getOpponentInfo(sg)
+    local oppName = nil
+    local oppDisplay = nil
+    
+    for _, child in ipairs(sg:GetDescendants()) do
+        if child:IsA("TextLabel") and child.Text ~= "" then
+            local text = child.Text
+            
+            if text:find(lp.Name) or text:find(lp.DisplayName) then
+                continue
+            end
+            
+            if child.Name:lower():find("opponent") or child.Name:lower():find("vs") 
+               or child.Name:lower():find("enemy") or child.Name:lower():find("loser") then
+                oppName = text
+            end
+            
+            if not oppName and #text > 2 and #text < 50 and not text:find("%s") then
+                if not text:match("^[%d%.]+[KkMmBbTt]?$") and not text:find("Lv") 
+                   and not text:find("Level") and not text:find("coins") then
+                    oppName = text
+                end
+            end
+            
+            if not oppDisplay and #text > 2 and #text < 50 
+               and (text:find("%s") or child.Name:lower():find("display")) then
+                if not text:find(lp.DisplayName) then
+                    oppDisplay = text
+                end
+            end
+        end
+    end
+    
+    return oppName, oppDisplay
+end
+
+local last, lastVal, lastTick = "", 0, 0
+
+while task.wait(1) do
+    local mine = myPlot()
+    if not mine then continue end
+
+    local pos = mine == 3 and p7 or p3
+    local best, bestVal, bestSG
+
+    local db = workspace:FindFirstChild("Debris")
+    if not db then continue end
+
+    for _, v in ipairs(db:GetChildren()) do
+        if v.Name ~= "FastOverheadTemplate" then continue end
+        local sg = v:FindFirstChildOfClass("SurfaceGui")
+        if not sg or not sg.Adornee then continue end
+        if (sg.Adornee.Position - pos).Magnitude > 50 then continue end
+
+        local gen = sg:FindFirstChild("Generation", true)
+        if gen and gen:IsA("TextLabel") then
+            local val = num(gen.Text)
+            if not bestVal or val > bestVal then
+                bestVal = val
+                bestSG = sg
+                local dn = sg:FindFirstChild("DisplayName", true)
+                best = dn and dn.Text or v.Name
+            end
+        end
+    end
+
+    if best and bestVal and bestSG then
+        if (best ~= last or bestVal ~= lastVal) and tick() - lastTick > 8 then
+            last = best
+            lastVal = bestVal
+            lastTick = tick()
+
+            local tierName, tierColor, tierEmoji = getTier(bestVal)
+            local mutName, mutMulti, mutColor, traitName, traitMulti = getMutationAndTrait(bestSG)
+            local oppName, oppDisplay = getOpponentInfo(bestSG)
+
+            local embedColor = mutColor or tierColor
+
+            local fields = {}
+
+            -- You (Winner)
+            table.insert(fields, {
+                name = "👤 You (Winner)",
+                value = string.format("Display: `%s`\nUser: `%s`", lp.DisplayName, lp.Name),
+                inline = true
+            })
+
+            -- Opponent (Loser)
+            if oppName or oppDisplay then
+                table.insert(fields, {
+                    name = "💀 Opponent (Loser)",
+                    value = string.format("Display: `%s`\nUser: `%s`", oppDisplay or "Unknown", oppName or "Unknown"),
+                    inline = true
+                })
+            end
+
+            -- Brainrot
+            table.insert(fields, {
+                name = "🧠 Brainrot",
+                value = string.format("`%s`", best),
+                inline = true
+            })
+
+            -- REAL Mutation with multiplier
+            if mutName then
+                table.insert(fields, {
+                    name = "🧬 Mutation",
+                    value = string.format("`%s` (%s)", mutName, mutMulti),
+                    inline = true
+                })
+            end
+
+            -- REAL Trait with multiplier
+            if traitName then
+                table.insert(fields, {
+                    name = "⚡ Trait",
+                    value = string.format("`%s` (%s)", traitName, traitMulti),
+                    inline = true
+                })
+            end
+
+            table.insert(fields, {
+                name = "💰 Winnings",
+                value = string.format("```diff\n+ %s coins\n```", short(bestVal)),
+                inline = false
+            })
+
+            if req then
+                pcall(function()
+                    req({
+                        Url = hook,
+                        Method = "POST",
+                        Headers = {["Content-Type"] = "application/json"},
+                        Body = Http:JSONEncode({
+                            embeds = {{
+                                title = string.format("🏆 DUEL VICTORY 🏆"),
+                                description = string.format("this player has been shit on by Nova 💩"),
+                                color = embedColor,
+                                fields = fields,
+                                footer = {
+                                    text = "Powered by Nova Duels"
+                                }
+                            }}
+                        })
+                    })
+                end)
+            end
+        end
+    end
+end
